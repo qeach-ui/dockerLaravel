@@ -3,18 +3,20 @@
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Main\IndexController;
+use App\Http\Controllers\Admin\Main\IndexController as AdminIndexController;
 
-// Публичная главная страница
-Route::get('/', function () {
-    return view('welcome');
-})->name('welcome');
+// Публичная часть блога
+Route::get('/', IndexController::class)->name('main.index');
 
-// Маршруты авторизации (login, register, logout, password reset)
+// Админ-панель (все маршруты внутри начинаются с /admin)
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', AdminIndexController::class)->name('main.index');
+});
+
+// Авторизация
 Auth::routes();
 
-// Страницы только для авторизованных пользователей
 Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
-
-    // Сюда добавляй остальные защищённые разделы
 });

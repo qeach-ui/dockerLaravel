@@ -7,11 +7,12 @@ export default defineConfig({
             input: [
                 'resources/sass/app.scss',
                 'resources/js/app.js',
+                'resources/css/admin.css',
+                'resources/js/admin.js',
             ],
             refresh: true,
         }),
     ],
-
     server: {
         host: '0.0.0.0',
         port: 5173,
