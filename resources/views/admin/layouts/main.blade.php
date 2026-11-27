@@ -24,15 +24,7 @@
     </nav>
 
     <!-- Боковое меню (очищено под будущие разделы: Посты, Категории, Теги) -->
-    <aside class="main-sidebar sidebar-dark-primary elevation-4">
-        <div class="sidebar">
-            <nav class="mt-2">
-                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
-                    <!-- Сюда в следующих уроках добавим пункты меню -->
-                </ul>
-            </nav>
-        </div>
-    </aside>
+    @include('admin.includes.sidebar')
 
     <!-- Основной контент страницы -->
     @yield('content')
