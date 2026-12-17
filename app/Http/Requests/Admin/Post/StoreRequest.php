@@ -15,6 +15,11 @@ class StoreRequest extends FormRequest
     {
         return [
             'title' => 'required|string',
+            'content' => 'required|string',
+            'preview_image' => 'nullable|image',
+            'category_id' => 'required|integer|exists:categories,id',
+            'tag_ids' => 'required|array',
+            'tag_ids.*' => 'integer|exists:tags,id',
         ];
     }
 }
