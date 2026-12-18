@@ -17,4 +17,12 @@ class UpdateRequest extends FormRequest
             'title' => 'required|string',
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'Поле "Название" обязательно для заполнения.',
+            'title.string' => 'Поле "Название" должно быть строкой.',
+        ];
+    }
 }
