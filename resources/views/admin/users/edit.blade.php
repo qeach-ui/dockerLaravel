@@ -39,6 +39,17 @@
                             @enderror
                         </div>
                         <div class="form-group">
+                            <label for="role">Роль</label>
+                            <select class="form-control" id="role" name="role">
+                                @foreach(\App\Models\User::ROLES as $roleValue => $roleLabel)
+                                    <option value="{{ $roleValue }}" @selected(old('role', $user->role) === $roleValue)>{{ $roleLabel }}</option>
+                                @endforeach
+                            </select>
+                            @error('role')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="form-group">
                             <input type="password" class="form-control" name="password" placeholder="Новый пароль">
                             @error('password')
                                 <div class="text-danger">{{ $message }}</div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin\User;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreRequest extends FormRequest
@@ -17,6 +18,7 @@ class StoreRequest extends FormRequest
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
+            'role' => 'required|string|in:' . implode(',', array_keys(User::ROLES)),
         ];
     }
 
@@ -35,6 +37,9 @@ class StoreRequest extends FormRequest
             'password.string' => 'Поле "Пароль" должно быть строкой.',
             'password.min' => 'Пароль должен содержать не менее 8 символов.',
             'password.confirmed' => 'Пароль и подтверждение пароля не совпадают.',
+            'role.required' => 'Выберите роль пользователя.',
+            'role.string' => 'Роль должна быть строкой.',
+            'role.in' => 'Выбрана недопустимая роль.',
         ];
     }
 }

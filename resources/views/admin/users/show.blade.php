@@ -39,6 +39,10 @@
                                         <td>Email</td>
                                         <td>{{ $user->email }}</td>
                                     </tr>
+                                    <tr>
+                                        <td>Роль</td>
+                                        <td>{{ \App\Models\User::ROLES[$user->role] ?? $user->role }}</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
